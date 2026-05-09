@@ -1,0 +1,84 @@
+.trustbar {
+  position: relative;
+  background: var(--surface);
+  padding: 64px 0;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 200px;
+  background: radial-gradient(ellipse, rgba(255, 94, 26, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.label {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 24px;
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow-near), var(--shadow-mid);
+  transition: all var(--transition);
+  animation: slideInUp 0.6s var(--delay, 0s) ease both;
+  cursor: default;
+}
+
+.pill:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 94, 26, 0.06);
+  border-color: rgba(255, 94, 26, 0.3);
+  box-shadow: var(--shadow-hover);
+}
+
+.pillIcon {
+  font-size: 18px;
+}
+
+.pillName {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.06em;
+  transition: color var(--transition);
+}
+
+.pill:hover .pillName {
+  color: var(--white);
+}
+
+.divider {
+  margin-top: 52px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,94,26,0.2), rgba(255,255,255,0.06), rgba(255,94,26,0.2), transparent);
+}
+
+@media (max-width: 600px) {
+  .pill { padding: 10px 18px; }
+  .pillName { font-size: 12px; }
+}
